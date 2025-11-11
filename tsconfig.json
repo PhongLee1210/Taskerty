@@ -18,8 +18,16 @@
         "name": "next"
       }
     ],
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/app/*": ["./app/*"],
+      "@/lib/*": ["./lib/*"],
+      "@/components/*": ["./app/components/*"],
+      "@/hooks/*": ["./app/hooks/*"],
+      "@/layout/*": ["./app/layout/*"],
+      "@/providers/*": ["./app/providers/*"],
+      "@/utils/*": ["./app/utils/*"]
     }
   },
   "include": [

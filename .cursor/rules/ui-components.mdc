@@ -1,0 +1,81 @@
+---
+alwaysApply: true
+description: Core UI Component Library - shadcn/ui based components aligned with design system
+globs: app/components/ui/**/*.tsx
+---
+
+# Taskerty UI Components Library
+
+Complete reference for core reusable UI components built with shadcn/ui and custom styling from `@/app/globals.css`.
+
+## Component Location
+
+All UI components are centralized in `@/app/components/ui/` directory.
+
+## Quick Import Reference
+
+```typescript
+// Import from centralized index (recommended)
+import {
+  Button,
+  Card,
+  CardHeader,
+  ...
+} from "@/app/components/ui";
+```
+
+## Design System Alignment
+
+All components automatically use tokens from `@/app/globals.css`:
+
+### Semantic Colors
+
+- `background`, `foreground` - Base colors
+- `primary`, `primary-foreground` - Main action color
+- `secondary`, `secondary-foreground` - Alternative action
+- `muted`, `muted-foreground` - Disabled/inactive states
+- `accent` - Emphasis color
+- `destructive`, `destructive-foreground` - Danger actions
+- `border`, `input` - Form elements
+
+### Status Colors
+
+- `brand` (Blue) - Brand/info
+- `success` (Green) - Success/positive
+- `warning` (Amber) - Warning/caution
+- `error` (Red) - Error/destructive
+
+### Spacing
+
+Uses 8px base unit: xs (0.5rem), sm (1rem), md (1.5rem), lg (2rem), etc.
+
+### Responsive Breakpoints
+
+- Mobile-first design
+- Tailwind breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px)
+
+## Best Practices
+
+1. **Always use centralized index imports** for consistency
+2. **Provide labels** for all form inputs (accessibility)
+3. **Use error states** for validation feedback
+4. **Use `asChild` prop** on DialogTrigger to avoid wrapper elements
+5. **Keep components focused** - they're building blocks for features
+6. **Follow the design system** - use semantic color names, not hardcoded colors
+7. **Mobile-first responsive design** - start with mobile styles, enhance for larger screens
+8. **Accessible by default** - components include ARIA labels, focus management, etc.
+
+## Component API Reference
+
+### Common Props Across All Components
+
+- `className` - Additional Tailwind classes
+- Standard HTML element attributes
+- All components are properly typed with TypeScript
+
+### Styling Strategy
+
+- Use Tailwind utility classes via `cn()` utility
+- Design tokens from `@/app/globals.css`
+- Dark mode support built-in via CSS variables
+- No inline styles - all styling via classes

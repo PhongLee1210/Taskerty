@@ -1,0 +1,177 @@
+---
+alwaysApply: false
+---
+
+# Next.js Coding Style Guide
+
+## Next.js Context
+
+This Next.js style guide is tailored for modern React-based web applications using the **App Router**.  
+It follows Next.js conventions, TypeScript standards, and React server/client component separation.
+
+**Key Next.js-specific considerations:**
+
+- **App Router**: Uses the `/app` directory for routing and layouts
+- **Server & Client Components**: Distinguishes between server and client boundaries using `"use client"`
+- **File-based routing**: Each route is defined as a folder and includes `page.tsx`, `layout.tsx`, or `loading.tsx`
+- **Data fetching**: Uses `fetch()` with Next.js caching, revalidation, and server actions when possible
+- **Styling**: Utilizes Tailwind CSS for styling and global design consistency
+- **Deployment**: Optimized for Vercel or similar serverless hosting environments
+
+**App Router conventions in this codebase:**
+
+- Routes are defined in the `/app` directory
+- Shared layouts are defined with `layout.tsx` files
+- Dynamic routes use bracket notation (e.g., `[id]/page.tsx`)
+- Nested routes define clear folder hierarchies for UI composition
+- `page.tsx` is a **Server Component by default** — add `"use client"` only where interactivity is required
+
+---
+
+## Component Structure Order
+
+**Strict functional component organization hierarchy:**
+
+```typescript
+import React, { useState, useEffect, useMemo, useCallback } from "react";
+
+type Status = "loading" | "error" | "success";
+
+const MyComponent = () => {
+  const [status, setStatus] = useState<Status>("loading");
+  const [data, setData] = useState<Type[]>([]);
+
+  // 2. OTHER HOOKS (useEffect, useMemo, useCallback, etc.)
+  useEffect(() => {
+    // side effects
+  }, [dependencies]);
+
+  const memoizedValue = useMemo(() => {
+    // expensive calculations
+  }, [dependencies]);
+
+  // 3. HANDLERS and FUNCTIONS
+  // Prefer normal functions for readability; only use useCallback when it provides real optimization (e.g., passed to memoized child)
+  const handlePress = () => {
+    // event handlers
+  };
+
+  // 4. JSX RETURN - Always last
+  if (status === "loading") return <div>Loading...</div>;
+  if (status === "error") return <div>Error loading data.</div>;
+
+  // 4. JSX RETURN - Always last
+  return (
+    <div className="flex flex-col items-center justify-center p-4">
+      {/* JSX content */}
+    </div>
+  );
+};
+```
+
+## Styling Conventions
+
+### Tailwind CSS Organization
+
+**Use Tailwind utility classes directly in JSX.**
+**When complex styling logic is needed, use conditional classNames or helper utilities.**
+
+```typescript
+return (
+  <button
+    className={cn(
+      "rounded-lg px-4 py-2 font-semibold transition-all duration-200",
+      status === "loading"
+        ? "bg-muted cursor-not-allowed"
+        : "bg-primary hover:bg-primary/90 text-primary-foreground"
+    )}
+  >
+    {status === "loading" ? "Processing..." : "Submit"}
+  </button>
+);
+```
+
+### Tailwind CSS Color System
+
+All colors must use the semantic color system defined in `@/app/globals.css`. Never hardcode color values. Refer to `@/app/components/ui` for complete color system reference and best practices.
+
+## Import Syntax
+
+This codebase uses the `@/` path alias for all internal imports. This is configured in `tsconfig.json`:
+
+### Import Organization
+
+**Organize imports in this order:**
+
+```typescript
+// 1. React and Next.js core
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+// 2. Third-party libraries
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+
+// 3. Internal UI components (from @/app/components/ui)
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  Dialog,
+  Input,
+  Badge,
+  Alert,
+} from "@/app/components/ui";
+
+// 4. Internal components (domain-specific)
+import { TaskItem } from "@/app/components/TaskItem";
+import { MemberPresence } from "@/app/components/MemberPresence";
+
+// 5. Custom hooks
+import { useTasks } from "@/app/hooks/useTasks";
+import { useMember } from "@/app/hooks/useMember";
+
+// 6. Types and interfaces
+import type { Task } from "@/liveblocks.config";
+import type { ButtonProps } from "@/app/components/ui";
+
+// 7. Constants and utilities
+import { cn } from "@/lib/utils";
+import { DIFFICULTY_LABELS } from "@/lib/constants";
+
+// 8. Declare types/interfaces for the scope component (optional)
+interface MyComponentProps {
+  task: Task;
+  onUpdate: (task: Task) => void;
+}
+
+// 9. Declare constants/enum for the scope component (optional)
+const DEFAULT_ERROR_MESSAGE = "An error occurred";
+```
+
+### Performance Best Practices
+
+**1. Use useCallback for event handlers (optional - use ONLY when it needed):**
+
+```typescript
+const handlePress = useCallback(() => {
+  // handler logic
+}, [dependency]);
+```
+
+**2. Use useMemo for expensive calculations:**
+
+```typescript
+const filteredData = useMemo(() => {
+  return data.filter((item) => item.active);
+}, [data]);
+```
+
+**3. Avoid inline functions in JSX:**
+
+```typescript
+const handlePress = useCallback(() => {}, []);
+return <Button onPress={handlePress} />;
+```

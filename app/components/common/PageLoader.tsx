@@ -1,4 +1,4 @@
-export function Loading() {
+export function PageLoader() {
   return (
     <div className="flex w-full h-full items-center justify-center flex-1 p-4">
       <img

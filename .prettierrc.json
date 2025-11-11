@@ -1,0 +1,30 @@
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": false,
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "plugins": ["@ianvs/prettier-plugin-sort-imports"],
+  "importOrder": [
+    "^react$",
+    "^react/",
+    "^next/",
+    "^next/[^/]+/?$",
+    "^@?(?!app)\\w",
+    "^@/app/components/ui",
+    "^@/app/components/[^/]+",
+    "^@/app/hooks",
+    "^@/app/layout",
+    "^@/app/providers",
+    "^@/app/utils",
+    "^@/",
+    "^\\./",
+    "^\\.\\./"
+  ],
+  "importOrderParserPlugins": ["typescript", "jsx", "decorators-legacy"],
+  "importOrderTypeScriptVersion": "5.7.0"
+}

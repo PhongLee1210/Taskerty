@@ -1,7 +1,218 @@
 @import "tailwindcss";
 
+@source "../app/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../components/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../lib/**/*.{js,ts,jsx,tsx,mdx}";
+
+@theme {
+  /* ========================================
+     SEMANTIC COLORS - Design System Foundation
+     ======================================== */
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* ========================================
+     BRAND COLOR PALETTE - Core Identity
+     ======================================== */
+
+  /* Blue-based brand palette for modern, trustworthy feel */
+  --color-brand-50: rgb(239, 246, 255);
+  --color-brand-100: rgb(219, 234, 254);
+  --color-brand-200: rgb(191, 219, 254);
+  --color-brand-300: rgb(147, 197, 253);
+  --color-brand-400: rgb(96, 165, 250);
+  --color-brand-500: rgb(59, 130, 246);
+  --color-brand-600: rgb(37, 99, 235);
+  --color-brand-700: rgb(29, 78, 216);
+  --color-brand-800: rgb(30, 64, 175);
+  --color-brand-900: rgb(30, 58, 138);
+  --color-brand-primary: rgb(37, 99, 235);
+
+  /* ========================================
+     NEUTRAL COLOR PALETTE - Foundation
+     ======================================== */
+
+  /* Balanced grayscale for UI structure */
+  --color-neutral-0: rgb(255, 255, 255);
+  --color-neutral-50: rgb(250, 250, 250);
+  --color-neutral-100: rgb(245, 245, 245);
+  --color-neutral-200: rgb(229, 229, 229);
+  --color-neutral-300: rgb(212, 212, 212);
+  --color-neutral-400: rgb(163, 163, 163);
+  --color-neutral-500: rgb(115, 115, 115);
+  --color-neutral-600: rgb(82, 82, 82);
+  --color-neutral-700: rgb(64, 64, 64);
+  --color-neutral-800: rgb(38, 38, 38);
+  --color-neutral-900: rgb(23, 23, 23);
+  --color-neutral-950: rgb(10, 10, 10);
+  --color-neutral-border: rgb(229, 229, 229);
+
+  /* ========================================
+     STATUS COLOR PALETTES - Semantic Meaning
+     ======================================== */
+
+  /* Error/Destructive - Red palette */
+  --color-error-50: rgb(254, 242, 242);
+  --color-error-100: rgb(254, 226, 226);
+  --color-error-200: rgb(254, 202, 202);
+  --color-error-300: rgb(252, 165, 165);
+  --color-error-400: rgb(248, 113, 113);
+  --color-error-500: rgb(239, 68, 68);
+  --color-error-600: rgb(220, 38, 38);
+  --color-error-700: rgb(185, 28, 28);
+  --color-error-800: rgb(153, 27, 27);
+  --color-error-900: rgb(127, 29, 29);
+
+  /* Warning/Caution - Amber palette */
+  --color-warning-50: rgb(254, 252, 232);
+  --color-warning-100: rgb(254, 249, 195);
+  --color-warning-200: rgb(254, 240, 138);
+  --color-warning-300: rgb(253, 224, 71);
+  --color-warning-400: rgb(250, 204, 21);
+  --color-warning-500: rgb(234, 179, 8);
+  --color-warning-600: rgb(202, 138, 4);
+  --color-warning-700: rgb(161, 98, 7);
+  --color-warning-800: rgb(133, 77, 14);
+  --color-warning-900: rgb(113, 63, 18);
+
+  /* Success/Positive - Green palette */
+  --color-success-50: rgb(240, 253, 244);
+  --color-success-100: rgb(220, 252, 231);
+  --color-success-200: rgb(187, 247, 208);
+  --color-success-300: rgb(134, 239, 172);
+  --color-success-400: rgb(74, 222, 128);
+  --color-success-500: rgb(34, 197, 94);
+  --color-success-600: rgb(22, 163, 74);
+  --color-success-700: rgb(21, 128, 61);
+  --color-success-800: rgb(22, 101, 52);
+  --color-success-900: rgb(20, 83, 45);
+
+  /* ========================================
+     TEXT & TYPOGRAPHY TOKENS
+     ======================================== */
+
+  --color-default-font: rgb(23, 23, 23);
+  --color-subtext-color: rgb(115, 115, 115);
+  --color-white: rgb(255, 255, 255);
+  --color-default-background: rgb(255, 255, 255);
+
+  /* ========================================
+     SPACING SCALE - 8px base unit
+     ======================================== */
+
+  --spacing-112: 28rem;
+  --spacing-144: 36rem;
+  --spacing-192: 48rem;
+  --spacing-256: 64rem;
+  --spacing-320: 80rem;
+
+  /* ========================================
+     BORDER RADIUS - Consistent corner treatments
+     ======================================== */
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+  --radius-lg-custom: var(--radius);
+  --radius-md-custom: calc(var(--radius) - 2px);
+  --radius-sm-custom: calc(var(--radius) - 4px);
+
+  /* ========================================
+     SHADOWS - Depth & Elevation
+     ======================================== */
+
+  --shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-default: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-md:
+    0px 4px 16px -2px rgba(0, 0, 0, 0.08), 0px 2px 4px -1px rgba(0, 0, 0, 0.08);
+  --shadow-lg:
+    0px 12px 32px -4px rgba(0, 0, 0, 0.08), 0px 4px 8px -2px rgba(0, 0, 0, 0.08);
+  --shadow-overlay:
+    0px 12px 32px -4px rgba(0, 0, 0, 0.08), 0px 4px 8px -2px rgba(0, 0, 0, 0.08);
+
+  /* ========================================
+     TYPOGRAPHY SCALE - Mobile-First
+     ======================================== */
+
+  --font-size-caption: 12px;
+  --font-size-caption-bold: 12px;
+  --font-size-body: 14px;
+  --font-size-body-bold: 14px;
+  --font-size-heading-3: 16px;
+  --font-size-heading-2: 20px;
+  --font-size-heading-1: 30px;
+  --font-size-monospace-body: 14px;
+
+  /* Line Heights */
+  --line-height-caption: 16px;
+  --line-height-caption-bold: 16px;
+  --line-height-body: 20px;
+  --line-height-body-bold: 20px;
+  --line-height-heading-3: 20px;
+  --line-height-heading-2: 24px;
+  --line-height-heading-1: 36px;
+  --line-height-monospace-body: 20px;
+
+  /* Font Weights */
+  --font-weight-caption: 400;
+  --font-weight-caption-bold: 500;
+  --font-weight-body: 400;
+  --font-weight-body-bold: 500;
+  --font-weight-heading-3: 600;
+  --font-weight-heading-2: 600;
+  --font-weight-heading-1: 500;
+  --font-weight-monospace-body: 400;
+
+  /* Letter Spacing */
+  --letter-spacing-caption: 0em;
+  --letter-spacing-caption-bold: 0em;
+  --letter-spacing-body: 0em;
+  --letter-spacing-body-bold: 0em;
+  --letter-spacing-heading-3: 0em;
+  --letter-spacing-heading-2: 0em;
+  --letter-spacing-heading-1: 0em;
+  --letter-spacing-monospace-body: 0em;
+
+  /* Font Families */
+  --font-family-caption: Inter;
+  --font-family-caption-bold: Inter;
+  --font-family-body: Inter;
+  --font-family-body-bold: Inter;
+  --font-family-heading-3: Inter;
+  --font-family-heading-2: Inter;
+  --font-family-heading-1: Inter;
+  --font-family-monospace-body: monospace;
+
+  /* ========================================
+     RESPONSIVE BREAKPOINTS
+     ======================================== */
+
+  --breakpoint-mobile: 767px;
+}
+
 @layer base {
   :root {
+    /* Semantic HSL values - Light mode */
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -21,14 +232,9 @@
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
   }
 
+  /* Dark mode - Extended for comprehensive coverage */
   .dark {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
@@ -49,20 +255,394 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
   }
 }
 
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    @apply border-border;
   }
+
+  html {
+    @apply scroll-smooth;
+  }
+
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    @apply bg-background text-foreground;
+    font-feature-settings: "rounding" 1;
   }
+
+  /* ========================================
+     TYPOGRAPHY BASE STYLES
+     ======================================== */
+
+  h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply text-lg font-semibold;
+  }
+
+  h5 {
+    @apply text-base font-semibold;
+  }
+
+  h6 {
+    @apply text-sm font-semibold;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+
+  small {
+    @apply text-xs;
+  }
+
+  code {
+    @apply bg-muted px-1.5 py-0.5 rounded font-mono text-sm;
+  }
+
+  pre {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto;
+  }
+
+  /* ========================================
+     FORM ELEMENTS - Base Styles
+     ======================================== */
+
+  input,
+  textarea,
+  select {
+    @apply w-full px-3 py-2 bg-background border border-input rounded-lg
+           text-foreground placeholder-muted-foreground
+           transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-muted-foreground;
+  }
+
+  /* ========================================
+     BUTTON BASE STYLES
+     ======================================== */
+
+  button {
+    @apply relative inline-flex items-center justify-center
+           font-medium transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ========================================
+     LINK STYLES
+     ======================================== */
+
+  a {
+    @apply text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300
+           transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring rounded-sm;
+  }
+
+  /* ========================================
+     LIST STYLES
+     ======================================== */
+
+  ul,
+  ol {
+    @apply list-inside space-y-2;
+  }
+
+  li {
+    @apply text-base;
+  }
+
+  /* ========================================
+     TABLE STYLES
+     ======================================== */
+
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th {
+    @apply bg-muted px-4 py-2 text-left font-semibold text-muted-foreground;
+  }
+
+  td {
+    @apply px-4 py-2 border-b border-border;
+  }
+
+  /* ========================================
+     SCROLLBAR STYLING
+     ======================================== */
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground rounded-full hover:bg-foreground/30;
+  }
+}
+
+@layer components {
+  /* ========================================
+     UTILITY COMPONENTS - Reusable patterns
+     ======================================== */
+
+  .text-h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  .text-h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  .text-h3 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .text-body-custom {
+    @apply text-sm leading-relaxed;
+  }
+
+  .text-caption-custom {
+    @apply text-xs text-muted-foreground;
+  }
+
+  /* Button Variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg font-medium
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground
+           hover:bg-primary/90 active:bg-primary/80
+           focus:ring-ring focus:ring-offset-background;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground
+           hover:bg-secondary/80 active:bg-secondary/70
+           focus:ring-ring focus:ring-offset-background;
+  }
+
+  .btn-outline {
+    @apply border-2 border-border text-foreground
+           hover:bg-accent active:bg-accent/80
+           focus:ring-ring focus:ring-offset-background;
+  }
+
+  .btn-ghost {
+    @apply text-foreground hover:bg-accent active:bg-accent/80
+           focus:ring-ring focus:ring-offset-background;
+  }
+
+  .btn-danger {
+    @apply bg-destructive text-destructive-foreground
+           hover:bg-destructive/90 active:bg-destructive/80
+           focus:ring-destructive focus:ring-offset-background;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+
+  /* Card Component */
+  .card {
+    @apply bg-card text-card-foreground
+           border border-border rounded-lg p-4
+           shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .card-header {
+    @apply mb-4 pb-4 border-b border-border;
+  }
+
+  .card-body {
+    @apply space-y-4;
+  }
+
+  .card-footer {
+    @apply mt-4 pt-4 border-t border-border flex gap-2;
+  }
+
+  /* Badge Component */
+  .badge {
+    @apply inline-flex items-center justify-center
+           px-2.5 py-0.5 rounded-full text-xs font-semibold
+           bg-muted text-muted-foreground;
+  }
+
+  .badge-primary {
+    @apply bg-brand-100 text-brand-900 dark:bg-brand-900 dark:text-brand-100;
+  }
+
+  .badge-success {
+    @apply bg-success-100 text-success-900 dark:bg-success-900 dark:text-success-100;
+  }
+
+  .badge-warning {
+    @apply bg-warning-100 text-warning-900 dark:bg-warning-900 dark:text-warning-100;
+  }
+
+  .badge-error {
+    @apply bg-error-100 text-error-900 dark:bg-error-900 dark:text-error-100;
+  }
+
+  /* Alert Component */
+  .alert {
+    @apply relative w-full p-4 rounded-lg border
+           flex items-start gap-3;
+  }
+
+  .alert-success {
+    @apply bg-success-50 border-success-300 text-success-900
+           dark:bg-success-900/20 dark:border-success-800 dark:text-success-100;
+  }
+
+  .alert-warning {
+    @apply bg-warning-50 border-warning-300 text-warning-900
+           dark:bg-warning-900/20 dark:border-warning-800 dark:text-warning-100;
+  }
+
+  .alert-error {
+    @apply bg-error-50 border-error-300 text-error-900
+           dark:bg-error-900/20 dark:border-error-800 dark:text-error-100;
+  }
+
+  .alert-info {
+    @apply bg-brand-50 border-brand-300 text-brand-900
+           dark:bg-brand-900/20 dark:border-brand-800 dark:text-brand-100;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-b border-border;
+  }
+
+  /* Skeleton Loader */
+  .skeleton {
+    @apply bg-muted rounded animate-pulse;
+  }
+
+  /* ========================================
+     LAYOUT UTILITIES
+     ======================================== */
+
+  .container-content {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  /* ========================================
+     MOBILE-FIRST RESPONSIVE HELPERS
+     ======================================== */
+
+  .hidden-mobile {
+    @apply md:block hidden;
+  }
+
+  .visible-mobile {
+    @apply md:hidden;
+  }
+}
+
+/* ========================================
+   ANIMATIONS & TRANSITIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-in-out;
+}
+
+.animate-fade-out {
+  animation: fadeOut 300ms ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 300ms ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 300ms ease-out;
+}
+
+/* ========================================
+   DARK MODE SPECIFIC ADJUSTMENTS
+   ======================================== */
+
+.dark {
+  color-scheme: dark;
 }

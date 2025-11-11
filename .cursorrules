@@ -1,8 +1,0 @@
-Always use context7 when I need code generation, setup or configuration steps, or
-library/API documentation. This means you should automatically use the Context7 MCP
-tools to resolve library id and get library docs without me having to explicitly ask.
-
-Always run `nvm use 20` before any install or execution to ensure Node.js ≥ 20, and always use `bun` as the package manager instead of npm or yarn.  Please DO NOT create or include any summary (sum-up, benefit, docs, markdown files, etc.) after completing a task or generate the code without explicit user consent. Never create, update, or modify any documentation files (README.md, *.md, DOCS, etc.) related to the task unless explicitly requested by the user.
-
-Finish the task and stop immediately without recap, explanation, or any documentation creation.
-

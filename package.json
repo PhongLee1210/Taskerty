@@ -1,14 +1,5 @@
 {
   "name": "@liveblocks-examples/nextjs-notion-like-ai-editor",
-  "description": "This example shows how to build a collaborative text editor with an AI toolbar using Liveblocks, Lexical, Vercel AI SDK, and Next.js.",
-  "license": "Apache-2.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
   "dependencies": {
     "@ai-sdk/openai": "^1.0.0",
     "@floating-ui/react-dom": "^2.1.0",
@@ -34,6 +25,7 @@
     "cmdk": "^1.0.0",
     "framer-motion": "^11.15.0",
     "lexical": "^0.24.0",
+    "lucide-react": "^0.553.0",
     "markdown-to-jsx": "^7.5.0",
     "nanoid": "^5.0.0",
     "next": "^15.1.8",
@@ -45,11 +37,25 @@
     "typescript": "^5.7.0",
     "zod": "^3.24.1"
   },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.47",
-    "tailwindcss": "^4.1.0"
+  "description": "This example shows how to build a collaborative text editor with an AI toolbar using Liveblocks, Lexical, Vercel AI SDK, and Next.js.",
+  "license": "Apache-2.0",
+  "packageManager": "bun@1.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "packageManager": "bun@1.1.0"
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
+    "@tailwindcss/postcss": "^4.1.17",
+    "postcss": "^8.5.6",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.17",
+    "stylelint": "^16.25.0",
+    "stylelint-config-standard": "^39.0.1"
+  }
 }

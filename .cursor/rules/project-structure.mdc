@@ -1,0 +1,64 @@
+---
+alwaysApply: true
+description: Complete project structure guide for the Taskerty task management app
+---
+
+# Taskerty - Project Structure Guide
+
+## Core Architecture
+
+- **Framework**: Next.js 15 with App Router
+- **Real-time Collaboration**: Liveblocks for collaborative task management
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **Language**: TypeScript
+- **Package Manager**: Bun
+- **State Management**: Liveblocks storage and presence for real-time state
+
+## Directory Structure
+
+### High-Level Structure
+
+```
+/
+├── app/                  # Next.js App Router directory
+│   ├── api/              # API routes
+│   ├── components/       # React components
+│   │   ├── ui/           # Core reusable UI components (shadcn/ui based)
+│   │   ├── Loading.tsx
+│   │   └── Logo.tsx
+│   ├── hooks/            # Custom React hooks
+│   ├── layout/           # Layout components
+│   ├── providers/        # Context providers
+│   ├── utils/            # Utility functions
+│   ├── layout.tsx        # Root layout
+│   ├── page.tsx          # Home page
+│   └── globals.css       # Global styles
+├── lib/                  # Shared utilities and helpers
+├── liveblocks.config.ts  # Liveblocks type definitions
+├── components.json       # shadcn/ui configuration
+├── tailwind.config.ts    # Tailwind CSS configuration
+├── tsconfig.json         # TypeScript configuration
+├── next.config.ts        # Next.js configuration
+└── package.json          # Dependencies and scripts
+```
+
+## Key Directories Overview
+
+- **`app/`** - Next.js App Router with file-based routing
+  - **`app/api/`** - API route handlers (e.g., Liveblocks auth)
+  - **`app/components/`** - React components
+    - **`app/components/ui/`** - Core reusable UI components (shadcn/ui based)
+  - **`app/hooks/`** - Custom React hooks (useTasks, useMember, useMouseListener)
+  - **`app/layout/`** - Layout components (AppLayout - client-side layout wrapper)
+  - **`app/providers/`** - Context providers (Providers - Liveblocks provider wrapper)
+  - **`app/utils/`** - Utility functions (member, point, rect, guard)
+  - **`app/layout.tsx`** - Root server component layout
+  - **`app/page.tsx`** - Home page component
+- **`lib/`** - Shared library utilities and constants
+  - **`lib/utils.ts`** - Utility functions (e.g., cn utility for className merging)
+  - **`lib/task-constants.ts`** - Shared task-related constants (DIFFICULTY_LABELS, PRIORITY_LABELS, DIFFICULTY_COLORS, PRIORITY_COLORS)
+- **`liveblocks.config.ts`** - Liveblocks type definitions and storage schema
+- **`components.json`** - shadcn/ui component configuration
+- **`tailwind.config.ts`** - Tailwind CSS theme and configuration
+- **`tsconfig.json`** - TypeScript compiler configuration with `@/` path alias (baseUrl: ".", paths: { "@/_": ["./_"] })
+- **`next.config.ts`** - Next.js build and runtime configuration

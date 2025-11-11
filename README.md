@@ -1,80 +1,161 @@
-<p align="center">
-  <a href="https://liveblocks.io#gh-light-mode-only">
-    <img src="https://raw.githubusercontent.com/liveblocks/liveblocks/main/.github/assets/header-light.svg" alt="Liveblocks" />
-  </a>
-  <a href="https://liveblocks.io#gh-dark-mode-only">
-    <img src="https://raw.githubusercontent.com/liveblocks/liveblocks/main/.github/assets/header-dark.svg" alt="Liveblocks" />
-  </a>
-</p>
+# Taskerty
 
-# Notion-like AI Editor (Lexical)
+A collaborative real-time task management application built with modern web technologies. Taskerty enables teams to manage, track, and collaborate on tasks seamlessly with live updates and presence awareness.
 
-<p>
-  <a href="https://liveblocks.io/examples/notion-like-ai-editor/nextjs-notion-like-ai-editor/preview">
-    <img src="https://img.shields.io/badge/live%20preview-message?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE2Ljg0OSA0Ljc1SDBsNC44NDggNS4wNzV2Ny4wMDhsMTItMTIuMDgzWk03LjE1IDE5LjI1SDI0bC00Ljg0OS01LjA3NVY3LjE2N2wtMTIgMTIuMDgzWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==&color=333" alt="Live Preview" />
-  </a>
-  <a href="https://codesandbox.io/s/github/liveblocks/liveblocks/tree/main/examples/nextjs-notion-like-ai-editor">
-    <img src="https://img.shields.io/badge/open%20in%20codesandbox-message?style=flat&logo=codesandbox&color=333&logoColor=fff" alt="Open in CodeSandbox" />
-  </a>
-  <img src="https://img.shields.io/badge/react-message?style=flat&logo=react&color=0bd&logoColor=fff" alt="React" />
-  <img src="https://img.shields.io/badge/next.js-message?style=flat&logo=next.js&color=07f&logoColor=fff" alt="Next.js" />
-  <img src="https://img.shields.io/badge/lexical-message?style=flat&color=7bf" alt="Lexical" />
-</p>
+## Features
 
-This example shows how to build a collaborative text editor with an AI toolbar using [Liveblocks](https://liveblocks.io), [Lexical](https://lexical.dev/), [Vercel AI SDK](https://sdk.vercel.ai/), and [Next.js](https://nextjs.org/).
+- **Real-time Collaboration** - See team members' activities and presence in real-time
+- **Task Management** - Create, edit, and organize tasks with difficulty and priority levels
+- **Live Presence** - View who's online and track their activity
+- **Responsive Design** - Mobile-first UI that works on all devices
+- **Type-Safe** - Built with TypeScript for robust code quality
 
-As users edit the document, changes will be automatically persisted and synced—allowing for an editor that updates in real-time across clients. Users will also be able to see who see each other’s cursors in the document. Query AI to generate improvements and new content.
+## Tech Stack
 
-<img src="https://raw.githubusercontent.com/liveblocks/liveblocks/main/.github/assets/examples/notion-like-ai-editor.png" width="536" alt="Collaborative Text Editor" />
+- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **Real-time**: [Liveblocks](https://liveblocks.io/) for collaborative state management
+- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) with mobile-first design
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Package Manager**: [Bun](https://bun.sh/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Validation**: [Zod](https://zod.dev/)
 
-## Getting started
+## Getting Started
 
-Run the following command to try this example locally:
+### Prerequisites
+
+- Node.js 20 or higher
+- Bun 1.1.0 or higher
+- A [Liveblocks](https://liveblocks.io/) account and API key
+
+### Installation
+
+1. Clone the repository:
 
 ```bash
-npx create-liveblocks-app@latest --example nextjs-notion-like-ai-editor --api-key
+git clone <repository-url>
+cd taskerty
 ```
 
-This will download the example and ask permission to open your browser, enabling you to automatically get your API key from your [liveblocks.io](https://liveblocks.io) account.
+2. Ensure Node.js 20 is active:
 
-### Manual setup
+```bash
+nvm use 20
+```
 
-<details><summary>Read more</summary>
+3. Install dependencies with Bun:
 
-<p></p>
+```bash
+bun install
+```
 
-Alternatively, you can set up your project manually:
+4. Set up environment variables:
+   Create a `.env.local` file in the root directory:
 
-- Install all dependencies with `npm install`
-- Create an account on [liveblocks.io](https://liveblocks.io/dashboard)
-- Copy your **secret** key from the [dashboard](https://liveblocks.io/dashboard/apikeys)
-- Create an `.env.local` file and add your **secret** key as the `LIVEBLOCKS_SECRET_KEY` environment variable
-- Run `npm run dev` and go to [http://localhost:3000](http://localhost:3000)
+```bash
+NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY=<your-public-key>
+LIVEBLOCKS_SECRET_KEY=<your-secret-key>
+```
 
-</details>
+Get your keys from the [Liveblocks Dashboard](https://liveblocks.io/dashboard/apikeys).
+
+### Running Locally
+
+Start the development server:
+
+```bash
+bun run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+
+## Available Scripts
+
+- `bun run dev` - Start development server
+- `bun run build` - Build for production
+- `bun run start` - Start production server
+- `bun run lint` - Run ESLint
+- `bun run format` - Format code with Prettier
+- `bun run format:check` - Check code formatting
+
+## Project Structure
+
+```
+taskerty/
+├── app/
+│   ├── api/                    # API routes
+│   ├── components/             # React components
+│   │   ├── common/             # Common reusable components
+│   │   ├── dialogs/            # Dialog components
+│   │   ├── members/            # Member-related components
+│   │   ├── tasks/              # Task-related components
+│   │   └── ui/                 # Core UI components (shadcn/ui)
+│   ├── hooks/                  # Custom React hooks
+│   ├── layout/                 # Layout components
+│   ├── providers/              # Context providers
+│   ├── utils/                  # Utility functions
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Home page
+│   └── globals.css             # Global styles
+├── lib/                        # Shared utilities
+├── liveblocks.config.ts        # Liveblocks type definitions
+├── tailwind.config.ts          # Tailwind configuration
+├── tsconfig.json               # TypeScript configuration
+└── package.json                # Dependencies and scripts
+```
+
+## Environment Variables
+
+The following environment variables are required:
+
+| Variable                            | Description                   |
+| ----------------------------------- | ----------------------------- |
+| `NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY` | Public key for Liveblocks     |
+| `LIVEBLOCKS_SECRET_KEY`             | Secret key for Liveblocks API |
+
+## Development
+
+### Code Quality
+
+The project uses:
+
+- **ESLint** for code linting
+- **Prettier** with import sorting for code formatting
+- **Tailwind CSS** for styling consistency
+
+Format code before committing:
+
+```bash
+bun run format
+```
+
+### Design System
+
+The UI follows a mobile-first design approach with:
+
+- Semantic color tokens
+- Consistent spacing (8px base unit)
+- Responsive breakpoints (sm, md, lg, xl)
+- Accessibility-first component design
+
+## Deployment
 
 ### Deploy on Vercel
 
-<details><summary>Read more</summary>
+The easiest way to deploy Taskerty is on [Vercel](https://vercel.com/):
 
-<p></p>
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Set environment variables in Vercel dashboard
+4. Deploy
 
-To both deploy on [Vercel](https://vercel.com), and run the example locally, use the following command:
+For detailed instructions, see [Vercel Deployment Documentation](https://vercel.com/docs).
 
-```bash
-npx create-liveblocks-app@latest --example nextjs-notion-like-ai-editor --vercel
-```
+## License
 
-This will download the example and ask permission to open your browser, enabling you to deploy to Vercel.
+This project is licensed under the Apache 2.0 License.
 
-</details>
+## Support
 
-### Develop on CodeSandbox
-
-<details><summary>Read more</summary>
-
-<p></p>
-
-After forking [this example](https://codesandbox.io/s/github/liveblocks/liveblocks/tree/main/examples/nextjs-notion-like-ai-editor) on CodeSandbox, create the `LIVEBLOCKS_SECRET_KEY` environment variable as a [secret](https://codesandbox.io/docs/secrets).
-
-</details>
+For issues and questions, please visit the [Liveblocks Documentation](https://liveblocks.io/docs).
