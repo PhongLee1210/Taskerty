@@ -10,6 +10,16 @@ type Task = {
   updatedAt: number;
 };
 
+type Comment = {
+  id: string;
+  taskId: string;
+  author: string;
+  authorColor: string;
+  content: string;
+  createdAt: number;
+  editedAt?: number;
+};
+
 declare global {
   interface Liveblocks {
     UserMeta: {
@@ -22,11 +32,13 @@ declare global {
     Presence: {
       name: string;
       color: string;
+      cursor?: { x: number; y: number } | null;
     };
     Storage: {
       tasks: LiveList<LiveObject<Task>>;
+      comments: LiveList<LiveObject<Comment>>;
     };
   }
 }
 
-export type { Task };
+export type { Task, Comment };

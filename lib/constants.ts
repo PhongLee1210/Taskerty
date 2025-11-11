@@ -7,7 +7,30 @@
  * - Spacing values
  * - Component-specific constants
  * - Status and state mappings
+ * - Storage keys for localStorage and Liveblocks
  */
+
+/* ========================================
+   STORAGE KEYS - Centralized Management
+   ======================================== */
+
+export const STORAGE_KEYS = {
+  // Member/User storage keys
+  MEMBER_NAME: "taskerty_member_name",
+  MEMBER_COLOR: "taskerty_member_color",
+} as const;
+
+/* ========================================
+   LIVEBLOCKS CONFIGURATION - Room Settings
+   ======================================== */
+
+export const LIVEBLOCKS_CONFIG = {
+  // Default room ID for collaborative features
+  DEFAULT_ROOM_ID: "taskerty-default-room",
+
+  // Room connection timeout (ms)
+  ROOM_CONNECTION_TIMEOUT: 5000,
+} as const;
 
 /* ========================================
    TASK DIFFICULTY CONFIGURATION
@@ -42,9 +65,9 @@ export const PRIORITY_LABELS: Record<1 | 2 | 3, string> = {
 };
 
 export const PRIORITY_COLORS: Record<1 | 2 | 3, string> = {
-  1: "border-l-4 border-brand-300",
-  2: "border-l-4 border-brand-500",
-  3: "border-l-4 border-brand-700",
+  1: "border-l-4 border-border",
+  2: "border-l-4 border-muted-foreground",
+  3: "border-l-4 border-foreground",
 };
 
 export const PRIORITY_BADGE_COLORS: Record<1 | 2 | 3, string> = {
@@ -60,23 +83,23 @@ export const PRIORITY_BADGE_COLORS: Record<1 | 2 | 3, string> = {
 export const MEMBER_AVATAR_COLORS = [
   "bg-brand-500",
   "bg-success-500",
-  "bg-warning-500",
-  "bg-error-500",
   "bg-purple-500",
   "bg-pink-500",
   "bg-indigo-500",
   "bg-teal-500",
+  "bg-cyan-500",
+  "bg-amber-500",
 ] as const;
 
 export const MEMBER_AVATAR_COLORS_DARK = [
   "dark:bg-brand-600",
   "dark:bg-success-600",
-  "dark:bg-warning-600",
-  "dark:bg-error-600",
   "dark:bg-purple-600",
   "dark:bg-pink-600",
   "dark:bg-indigo-600",
   "dark:bg-teal-600",
+  "dark:bg-cyan-600",
+  "dark:bg-amber-600",
 ] as const;
 
 /* ========================================

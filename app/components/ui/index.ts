@@ -1,5 +1,19 @@
 // Button exports
-export { Button } from "./button";
+export {
+  Button,
+  IconButton,
+  CloseButton,
+  AddButton,
+  EditButton,
+  DeleteButton,
+  CheckButton,
+  MoreButton,
+  SearchButton,
+  FilterButton,
+  CopyButton,
+  ShareButton,
+  DownloadButton,
+} from "./button";
 export type { ButtonProps } from "./button";
 
 // Card exports
@@ -48,5 +62,18 @@ export { Textarea } from "./textarea";
 export type { TextareaProps } from "./textarea";
 
 // Select exports
-export { Select } from "./select";
-export type { SelectProps } from "./select";
+export {
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+  SelectSeparator,
+  SelectScrollUpButton,
+  SelectScrollDownButton,
+} from "./select";
+
+// Avatar exports
+export { Avatar } from "./avatar";
+export type { AvatarProps } from "./avatar";

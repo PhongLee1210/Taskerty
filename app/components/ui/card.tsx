@@ -15,28 +15,53 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(function CardComponent(
 ) {
   const variantStyles = {
     default: cn(
+      // Surface & text
       "bg-card text-card-foreground",
-      "border border-border rounded-lg p-4",
-      "shadow-sm hover:shadow-md transition-shadow duration-200"
+      // Shape & spacing
+      "rounded-lg p-4",
+      // Visual treatment
+      "border border-border",
+      // Motion
+      "transition-colors duration-200"
     ),
     elevated: cn(
+      // Surface & text
       "bg-card text-card-foreground",
+      // Shape & spacing
       "rounded-lg p-4",
-      "shadow-md hover:shadow-lg transition-shadow duration-200"
+      // Visual treatment
+      "shadow-[0_1px_3px_0_rgb(0_0_0_0.1),0_1px_2px_-1px_rgb(0_0_0_0.1)]",
+      // Motion
+      "hover:shadow-[0_4px_6px_-1px_rgb(0_0_0_0.1),0_2px_4px_-2px_rgb(0_0_0_0.1)] transition-shadow duration-200"
     ),
     outlined: cn(
-      "bg-background text-foreground",
-      "border-2 border-border rounded-lg p-4",
-      "hover:border-primary transition-colors duration-200"
+      // Surface & text
+      "bg-card text-card-foreground",
+      // Shape & spacing
+      "rounded-lg p-4",
+      // Visual treatment
+      "border-2 border-border",
+      // Motion
+      "hover:border-ring transition-colors duration-200"
     ),
   };
 
-  const interactiveStyle = interactive && "cursor-pointer";
+  const interactiveStyle =
+    interactive &&
+    cn(
+      // Cursor & motion
+      "cursor-pointer transition-transform duration-200",
+      // Subtle lift on hover
+      "hover:-translate-y-0.5",
+      // Accessible focus ring using design tokens
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    );
 
   return (
     <div
       ref={ref}
       className={cn(variantStyles[variant], interactiveStyle, className)}
+      {...(interactive ? { role: "button", tabIndex: 0 } : {})}
       {...props}
     >
       {children}

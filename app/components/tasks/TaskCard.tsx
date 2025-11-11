@@ -1,18 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { useOthers } from "@liveblocks/react";
+import {
+  Badge,
+  Button,
+  Card,
+  CardBody,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/app/components/ui";
+import { useMember } from "@/app/hooks/useMember";
 import { useTasks } from "@/app/hooks/useTasks";
-import { Card, CardBody, Badge, Button, Select } from "@/app/components/ui";
-import type { Task } from "@/liveblocks.config";
 import { getInitials } from "@/app/utils/member";
 import {
-  DIFFICULTY_LABELS,
   DIFFICULTY_COLORS,
-  PRIORITY_LABELS,
+  DIFFICULTY_LABELS,
   PRIORITY_COLORS,
+  PRIORITY_LABELS,
 } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import type { Task } from "@/liveblocks.config";
 
 interface TaskCardProps {
   task: Task;
@@ -24,19 +34,9 @@ export function TaskCard({ task, members }: TaskCardProps) {
   const [editedName, setEditedName] = useState(task.name);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const { updateTask, deleteTask, assignTask } = useTasks();
-  const others = useOthers();
+  const { allMembers } = useMember();
 
   const assignedMember = members.find((m) => m.name === task.assignedTo);
-
-  const allMembers = [
-    ...members,
-    ...others
-      .map((user) => ({
-        name: user.info?.name || "Unknown",
-        color: user.info?.color || "bg-gray-500",
-      }))
-      .filter((m) => !members.find((pm) => pm.name === m.name)),
-  ];
 
   const handleSave = () => {
     if (editedName.trim() && editedName !== task.name) {
@@ -82,7 +82,7 @@ export function TaskCard({ task, members }: TaskCardProps) {
                 onClick={() => setIsEditing(true)}
                 className="flex-1 cursor-pointer hover:opacity-75"
               >
-                <p className="font-semibold text-card-foreground break-words">
+                <p className="font-semibold text-card-foreground wrap-break-word">
                   {task.name}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export function TaskCard({ task, members }: TaskCardProps) {
                   <div className="flex items-center gap-2">
                     <div
                       className={cn(
-                        "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white flex-shrink-0",
+                        "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white shrink-0",
                         assignedMember.color
                       )}
                     >
@@ -141,19 +141,25 @@ export function TaskCard({ task, members }: TaskCardProps) {
               )}
             </div>
 
-            <div className="flex gap-2 flex-shrink-0">
+            <div className="flex gap-2 shrink-0">
               <Select
-                options={[
-                  { value: "", label: "Unassign" },
-                  ...allMembers.map((member) => ({
-                    value: member.name,
-                    label: member.name,
-                  })),
-                ]}
                 value={task.assignedTo || ""}
-                onChange={(e) => handleAssign(e.target.value || null)}
-                className="text-xs"
-              />
+                onValueChange={(value) =>
+                  handleAssign(value === "unassigned" ? null : value)
+                }
+              >
+                <SelectTrigger className="w-auto text-xs h-8 px-2">
+                  <SelectValue placeholder="Assign" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="unassigned">Unassign</SelectItem>
+                  {allMembers.map((member) => (
+                    <SelectItem key={member.name} value={member.name}>
+                      {member.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
               {showDeleteConfirm ? (
                 <div className="flex gap-1">

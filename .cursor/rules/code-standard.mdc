@@ -1,4 +1,5 @@
 ---
+globs: app/**/*.tsx
 alwaysApply: false
 ---
 
@@ -108,38 +109,32 @@ This codebase uses the `@/` path alias for all internal imports. This is configu
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
 // 2. Third-party libraries
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-
 // 3. Internal UI components (from @/app/components/ui)
 import {
+  Alert,
+  Badge,
   Button,
   Card,
   CardHeader,
   CardTitle,
   Dialog,
   Input,
-  Badge,
-  Alert,
+  type ButtonProps,
 } from "@/app/components/ui";
-
+import { MemberPresence } from "@/app/components/MemberPresence";
 // 4. Internal components (domain-specific)
 import { TaskItem } from "@/app/components/TaskItem";
-import { MemberPresence } from "@/app/components/MemberPresence";
-
+import { useMember } from "@/app/hooks/useMember";
 // 5. Custom hooks
 import { useTasks } from "@/app/hooks/useTasks";
-import { useMember } from "@/app/hooks/useMember";
-
-// 6. Types and interfaces
-import type { Task } from "@/liveblocks.config";
-import type { ButtonProps } from "@/app/components/ui";
-
+import { DIFFICULTY_LABELS } from "@/lib/constants";
 // 7. Constants and utilities
 import { cn } from "@/lib/utils";
-import { DIFFICULTY_LABELS } from "@/lib/constants";
+// 6. Types and interfaces
+import type { Task } from "@/liveblocks.config";
 
 // 8. Declare types/interfaces for the scope component (optional)
 interface MyComponentProps {

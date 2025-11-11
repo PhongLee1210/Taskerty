@@ -1,12 +1,14 @@
 "use client";
 
-import { useStorage, useMutation } from "@liveblocks/react";
 import { LiveObject } from "@liveblocks/client";
+import { useMutation, useStorage } from "@liveblocks/react";
 import { nanoid } from "nanoid";
 import type { Task } from "@/liveblocks.config";
 
 export function useTasks() {
-  const tasks = useStorage((root) => root.tasks);
+  // useStorage returns the serialized data from Liveblocks storage
+  // It returns readonly Task[] (the actual data, not LiveObject instances)
+  const tasksData = useStorage((root) => root.tasks);
 
   const addTask = useMutation(
     ({ storage }, taskData: Omit<Task, "id" | "createdAt" | "updatedAt">) => {
@@ -24,10 +26,10 @@ export function useTasks() {
 
   const updateTask = useMutation(
     ({ storage }, id: string, updates: Partial<Task>) => {
-      const tasks = storage.get("tasks");
-      const index = tasks.findIndex((task) => task.get("id") === id);
+      const tasksList = storage.get("tasks");
+      const index = tasksList.findIndex((task) => task.get("id") === id);
       if (index !== -1) {
-        const task = tasks.get(index);
+        const task = tasksList.get(index);
         if (task) {
           Object.entries(updates).forEach(([key, value]) => {
             if (key !== "id" && key !== "createdAt") {
@@ -42,19 +44,19 @@ export function useTasks() {
   );
 
   const deleteTask = useMutation(({ storage }, id: string) => {
-    const tasks = storage.get("tasks");
-    const index = tasks.findIndex((task) => task.get("id") === id);
+    const tasksList = storage.get("tasks");
+    const index = tasksList.findIndex((task) => task.get("id") === id);
     if (index !== -1) {
-      tasks.delete(index);
+      tasksList.delete(index);
     }
   }, []);
 
   const assignTask = useMutation(
     ({ storage }, id: string, memberName: string | null) => {
-      const tasks = storage.get("tasks");
-      const index = tasks.findIndex((task) => task.get("id") === id);
+      const tasksList = storage.get("tasks");
+      const index = tasksList.findIndex((task) => task.get("id") === id);
       if (index !== -1) {
-        const task = tasks.get(index);
+        const task = tasksList.get(index);
         if (task) {
           task.set("assignedTo", memberName);
           task.set("updatedAt", Date.now());
@@ -64,8 +66,11 @@ export function useTasks() {
     []
   );
 
+  // useStorage returns readonly serialized data, convert to mutable array for components
+  const tasks: Task[] = tasksData ? [...tasksData] : [];
+
   return {
-    tasks: tasks || [],
+    tasks,
     addTask,
     updateTask,
     deleteTask,

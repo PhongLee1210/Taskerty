@@ -1,8 +1,21 @@
 "use client";
 
 import * as React from "react";
+import {
+  Check,
+  Copy,
+  Download,
+  Edit2,
+  Filter,
+  Loader2,
+  MoreVertical,
+  Plus,
+  Search,
+  Share2,
+  Trash2,
+  X,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Loader2 } from "lucide-react";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -94,4 +107,165 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = "Button";
 
-export { Button };
+// Preset Icon Buttons for reusability
+interface IconButtonProps extends ButtonProps {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  iconSize?: "sm" | "md" | "lg";
+}
+
+const iconSizeMap = {
+  sm: "w-4 h-4",
+  md: "w-5 h-5",
+  lg: "w-6 h-6",
+};
+
+const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
+  function IconButtonComponent(
+    {
+      icon: Icon,
+      label,
+      iconSize = "md",
+      variant = "ghost",
+      size = "md",
+      className,
+      ...props
+    },
+    ref
+  ) {
+    return (
+      <Button
+        ref={ref}
+        variant={variant}
+        size={size}
+        aria-label={label}
+        title={label}
+        className={cn("p-2", className)}
+        {...props}
+      >
+        <Icon className={iconSizeMap[iconSize]} />
+      </Button>
+    );
+  }
+);
+
+IconButton.displayName = "IconButton";
+
+// Preset icon button components
+const CloseButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => <IconButton ref={ref} icon={X} label="Close" {...props} />);
+CloseButton.displayName = "CloseButton";
+
+const AddButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton
+    ref={ref}
+    icon={Plus}
+    label="Add"
+    variant={props.variant || "primary"}
+    {...props}
+  />
+));
+AddButton.displayName = "AddButton";
+
+const EditButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={Edit2} label="Edit" {...props} />
+));
+EditButton.displayName = "EditButton";
+
+const DeleteButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton
+    ref={ref}
+    icon={Trash2}
+    label="Delete"
+    variant={props.variant || "danger"}
+    {...props}
+  />
+));
+DeleteButton.displayName = "DeleteButton";
+
+const CheckButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton
+    ref={ref}
+    icon={Check}
+    label="Confirm"
+    variant={props.variant || "success"}
+    {...props}
+  />
+));
+CheckButton.displayName = "CheckButton";
+
+const MoreButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={MoreVertical} label="More options" {...props} />
+));
+MoreButton.displayName = "MoreButton";
+
+const SearchButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={Search} label="Search" {...props} />
+));
+SearchButton.displayName = "SearchButton";
+
+const FilterButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={Filter} label="Filter" {...props} />
+));
+FilterButton.displayName = "FilterButton";
+
+const CopyButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => <IconButton ref={ref} icon={Copy} label="Copy" {...props} />);
+CopyButton.displayName = "CopyButton";
+
+const ShareButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={Share2} label="Share" {...props} />
+));
+ShareButton.displayName = "ShareButton";
+
+const DownloadButton = React.forwardRef<
+  HTMLButtonElement,
+  Omit<IconButtonProps, "icon" | "label">
+>((props, ref) => (
+  <IconButton ref={ref} icon={Download} label="Download" {...props} />
+));
+DownloadButton.displayName = "DownloadButton";
+
+export {
+  Button,
+  IconButton,
+  CloseButton,
+  AddButton,
+  EditButton,
+  DeleteButton,
+  CheckButton,
+  MoreButton,
+  SearchButton,
+  FilterButton,
+  CopyButton,
+  ShareButton,
+  DownloadButton,
+};
