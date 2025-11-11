@@ -194,3 +194,15 @@ bun build
 - Ensure TypeScript type safety (no `any` types)
 - Include accessibility features in all UI work
 - Use design tokens consistently from `@/app/globals.css`
+
+### Commit & Pull Request Conventions
+
+- **Commit Messages**: Keep commit messages to a single line only
+- **PR Title Prefix**: All pull requests must be prefixed with one of the following types:
+  - `feat/` - New features or functionality
+  - `bug/` - Bug fixes
+  - `chore/` - Maintenance tasks, dependencies, or tooling changes
+  - `hotfix/` - Critical production fixes
+  - `refactor/` - Code refactoring without changing functionality
+  - `ci/` - Continuous integration or build system changes
+- **Example PR Titles**: `feat/add-user-authentication`, `bug/fix-task-deletion`, `chore/update-dependencies`

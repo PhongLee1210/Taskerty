@@ -96,6 +96,19 @@ return (
 
 All colors must use the semantic color system defined in `@/app/globals.css`. Never hardcode color values. Refer to `@/app/components/ui` for complete color system reference and best practices.
 
+### Icon System
+
+**Always use lucide-react icons instead of custom SVG elements.** This ensures consistency, maintainability, and reduces code bloat.
+
+```typescript
+// Use lucide-react icons
+import { X, Check, AlertCircle } from "lucide-react";
+
+<X className="w-5 h-5" />
+<Check className="w-5 h-5" />
+<AlertCircle className="w-5 h-5" />
+```
+
 ## Import Syntax
 
 This codebase uses the `@/` path alias for all internal imports. This is configured in `tsconfig.json`:
